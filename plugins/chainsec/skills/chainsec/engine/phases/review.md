@@ -51,6 +51,10 @@ The gate that killed a finding is its `verdict.gate` in `A/verdicts.json` (a gat
   3. Can admin accidentally brick the protocol with a single bad call? If yes → potential Medium
   4. Is ownership transfer two-step? If single-step → note it
   5. ONLY promote if the admin action is IRREVERSIBLE and DESTRUCTIVE to users
+  6. Exceptions to rule 5, from `engine/kill-gates.md` Gate E: the role acted honestly and supplied
+     what the code's NatSpec or docs say (honest-use check), or the bug stops the role from
+     revoking, removing, pausing or recovering (broken-capability exception). Re-verify these
+     as ordinary findings
 
 **Gate B — "Theoretical / Not Exploitable"** (MEDIUM PRIORITY)
 - The gate kills findings where the critic couldn't construct an exploit

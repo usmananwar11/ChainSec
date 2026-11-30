@@ -51,3 +51,8 @@ When governance NFTs/tokens are burned, transferred, or auctioned:
 - Chain-specific checks: see the pack's modules/governance-voting.md.
 - **Same-block deposit-withdraw-vote**: Deposit to get tokens, vote (snapshot not yet updated), withdraw. Check: does deposit update voting power in same block?
 - **Proposal executable before voting ends**: If `execute()` checks `state == Succeeded` but state transitions are based on `block.number >= endBlock` and execution is in same block as end → race condition. Check: is there a gap between vote end and execution start?
+
+## 7. Voting Power Freshness
+
+- **Stale scaled voting power**: When a parameter that scales voting power changes (an NFT or lock multiplier, a boost tier, a token weight, a decay rate), is the voting power already recorded for existing positions recalculated? If it is only refreshed when the user next interacts, old positions keep the old weight: users can keep an inflated weight, or lose weight they are owed, until someone touches the position. Check: list every input to a position's recorded voting power, and for each setter of those inputs, find whether it updates existing positions or only new ones. Is there a permissionless function that resyncs a given user?
+- **Asymmetric refresh**: If voting power is recalculated on deposit but not on withdraw, or on increase but not on decrease (or the reverse), a user can pick the order of actions that leaves the larger value recorded. Check: does every path that changes an input refresh the recorded power in both directions?

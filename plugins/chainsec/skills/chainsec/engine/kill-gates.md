@@ -35,6 +35,13 @@ transaction without a victim transaction, such as flash-loan spot manipulation.
 
 ### Gate E — Admin Trust Boundary (kill immediately)
 Requires trusted admin/owner/governance to act maliciously. EXCEPTION: Missing timelock on irreversible destructive action may qualify as Medium.
+**HONEST-USE CHECK**: This gate covers a trusted role acting maliciously or supplying a value no
+documentation calls for. It does not cover harm that follows when the role acts honestly and
+supplies what the code's own NatSpec, docs or README tell it to supply (for example, the NatSpec
+says "timestamp" but the code compares the value with a block number). That is a code bug, not
+admin trust: verify it like any other candidate.
+**BROKEN-CAPABILITY CHECK**: A bug that stops a trusted role from acting is not admin trust. See
+the broken-capability exception below.
 → **KILL. Zero TPs in 40 contests.**
 
 ### Gate F — Dust / Economically Insignificant (kill immediately)
@@ -51,6 +58,21 @@ Already listed in README "Known Issues", previous audit reports, or bot reports.
 
 ### DoS exception (applies to Gates A, B, D, F)
 If DoS permanently/repeatedly bricks a CORE lifecycle function (settlement, liquidation, withdrawal, unstaking, repayment, auction) AND unprivileged attacker can trigger at low cost AND effect is persistent → Medium minimum, survives A/B/D/F. 25% of missed findings were DoS bugs incorrectly killed.
+
+### Broken-capability exception (applies to Gates D and E)
+The bug stops a trusted role (owner, governance, council, guardian, manager) from carrying out a
+control action the design relies on: revoking or decreasing an approval or allowance, removing a
+member or signer, pausing, cancelling, rescuing or recovering funds, rotating a key. The harm is
+lost control, so no attacker and no malicious admin are needed: the honest role cannot act when
+it has to. Gates D and E do not kill it.
+- **Harm statement**: name the role, the action it cannot take, and what stays exposed as a
+  result. Example: "governance cannot reduce a spender's treasury allowance, so a compromised
+  spender keeps the full allowance".
+- **Check**: trace every other path that could achieve the same control (another role, a batch
+  or arbitrary-call function, a different setter, an upgrade). A workaround counts only if it
+  removes the exposure, not merely shrinks it.
+- **Severity**: Medium minimum when the exposed asset is user or treasury funds, or control of
+  the protocol. Low when only a convenience is lost.
 
 ## Gate F in chain units
 
