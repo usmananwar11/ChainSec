@@ -39,7 +39,8 @@ For each candidate, you must:
 
 ## Step 0: AUTOMATIC KILL GATE (MANDATORY — run FIRST on every candidate)
 
-Apply `engine/kill-gates.md` Step 0 (Gates A–H and the DoS exception). Read the pack's
+Apply `engine/kill-gates.md` Step 0 (Gates A–H, the DoS exception and the broken-capability
+exception). Read the pack's
 fp-patterns.md, section "Gate overrides and examples", first. A gate kill is `status: killed` with
 `verdict.gate` set to the gate letter.
 
@@ -173,8 +174,13 @@ The finding claims "missing access control" but auth is enforced by:
 - A modifier on a parent contract
 - A router/proxy that gates access before delegation
 - A factory pattern where only the factory can create instances
+- A protocol-owned contract outside the audit scope that every path passes through, such as a
+  lending pool that checks the caller or the user's health before moving their collateral
 
-**Check**: Trace ALL callers of the function. If every path goes through auth, the finding is false.
+**Check**: Trace ALL callers of the function, and follow each call into the contracts it reaches,
+including out-of-scope ones whose source is in the repo or its dependencies. If every path goes
+through auth, the finding is false. If you cannot read a contract the path depends on, say so in
+`verdict.reason` instead of assuming it has no check.
 
 ### FP-2: Validation in Called Functions
 The finding claims "unchecked input" but the called function validates:
@@ -253,6 +259,19 @@ secondary aspects, as in "intended, so severity rests on the missing check and t
 **Check**: If the design-intent evidence covers the headline claim, kill the finding under
 Gate C. Do not re-scope it. A secondary concern survives only as its own candidate with its
 own trace. If another candidate already covers it, nothing is lost by the kill.
+
+### FP-13: Contradicted by the Project's Tests
+The project's own tests assert that the claimed attack fails: a revert or panic expectation
+(`vm.expectRevert`, `brownie.reverts`, `should_panic`, `assert!(res.is_err())`) on the same entry
+point with the caller in the attacker's role, or an assertion that the state the finding says
+changes does not change. Tests are outside the audit scope, but you may read them as evidence.
+
+**Check**: For every access-control, authorization or missing-validation candidate, search the
+test folders for the entry point's name and for revert expectations near it. If a test runs the
+finding's attack path and expects it to fail, kill the finding as `fp-pattern:FP-13`, unless your
+trace shows the test misses the claimed path (a different caller, a different state, or a mock
+that stubs out the real guard). Cite the test file and line in `verdict.reason` either way. A
+test that would pass for an unrelated reason is not evidence.
 
 ### Missing precondition on a surviving finding
 `audit_trail.missing_precondition` records the blocker that makes a finding invalid. A

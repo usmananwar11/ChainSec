@@ -4,7 +4,7 @@
   "official_total": 21,
   "exact": 4,
   "partial": 1,
-  "fp": 2,
+  "fp": 1,
   "matches": [
     {
       "official_id": "H-01",
@@ -167,11 +167,7 @@
   "false_positives": [
     {
       "chainsec_id": "SOL-003",
-      "reason": "Owner raising price with clones skipping the veto window to mint unbacked ZCHF matches no official finding; it shares adjustPrice with H-05/H-06 but the root cause and harm differ."
-    },
-    {
-      "chainsec_id": "SOL-005",
-      "reason": "Partial challenge repaying min(minted, price*size) debt matches no official finding (H-01 is front-run de-leveraging, a different mechanism)."
+      "reason": "Owner raising price with clones skipping the veto window to mint unbacked ZCHF matches no official finding; it shares adjustPrice with H-05/H-06 but the root cause and harm differ. Overstated: The 3-day cooldown after adjustPrice is the challenge window; a challenge blocks mint and cannot be averted at an inflated price. Same claim judged invalid as #836."
     }
   ],
   "notes": {
@@ -188,5 +184,11 @@
     "scope": "10 implementation files from contest source table (interfaces and tests context only); source/tests unchanged",
     "comparison": "Single-target result; five-contest acceptance remains pending. Baseline model/tooling are not controlled.",
     "grading": "Only final report findings (7: SOL-001..SOL-007) receive credit. No PoC was run. Official findings were retrieved only after the audit output was frozen."
-  }
+  },
+  "valid_unlisted": [
+    {
+      "chainsec_id": "SOL-005",
+      "reason": "Valid issue not in the official report. Position.notifyChallengeSucceeded repays min(minted, price*size), so a challenge on a small slice can clear the whole debt while the owner keeps the rest of the collateral; the reserve absorbs the gap. No matching issue among the 991 submissions or 130 QA reports. Frankencoin replaced it with proportional repayment after the contest: https://github.com/Frankencoin-ZCHF/FrankenCoin/commit/8c87612ea645f1ccead6c879b1dafdb222abe5a4. Not an FP; earns no recall credit."
+    }
+  ]
 }

@@ -19,7 +19,7 @@ ChainSec is a set of smart-contract audit skills: one audit engine shared by eve
 | Smoke test, OpenCode | Passed |
 | Smoke test, Antigravity | Pending (run by the user) |
 | Smoke test, Codex | Plugin installation recorded; audit blocked by usage limit 2026-10-17 |
-| Benchmark against Krait (5 contests) | All five graded: 18.66% recall (baseline 17.16%) but 6 FP vs 0 allowed — acceptance FAIL |
+| Benchmark against Krait (5 contests) | All five graded: 20.15% recall (baseline 17.16%) but 4 FP vs 0 allowed — acceptance FAIL |
 | Sub-project 2: Cairo pack | Planned |
 | Sub-project 3: Soroban pack | Built on `feat/soroban-pack`; smoke test and benchmark pending |
 
