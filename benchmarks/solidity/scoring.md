@@ -43,16 +43,20 @@ acceptance still requires the remaining contest runs and a comparison across all
 |---|---:|---:|---:|---:|---:|
 | PoolTogether | 9 | 1 | 0 | 1 | 0 |
 | InitCapital | 15 | 3 | 0 | 3 | 0 |
-| GoodEntry | 14 | 4 | 0 | 4 | 4 |
+| GoodEntry | 14 | 5 | 0 | 5 | 3 |
 | Arcade | 8 | 0 | 0 | 0 | 0 |
-| Frankencoin | 21 | 4 | 1 | 4.5 | 2 |
-| **Total** | **67** | **12** | **1** | **12.5** | **6** |
+| Frankencoin | 21 | 4 | 1 | 4.5 | 1 |
+| **Total** | **67** | **13** | **1** | **13.5** | **4** |
 
-Recall 18.66% vs baseline 17.16%, but 6 false positives vs 0: full acceptance **FAILS**.
+Recall 20.15% vs baseline 17.16%, but 4 false positives vs 0: full acceptance **FAILS**.
 Grades were produced by delegated agent review of each final findings file against the
 official report and are borderline in places (e.g. Frankencoin M-12 PARTIAL, GoodEntry M-07,
 InitCapital M-07); see each result's `reason` fields. Isolation of the audits from official
 answers was not independently certified.
+
+A reported finding that matches no official High/Medium but is confirmed valid (absent from
+every contest submission and fixed upstream) is listed under `valid_unlisted`. It counts as
+neither a TP nor an FP. Frankencoin SOL-005 is the only such finding.
 
 ## Running a target
 1. `git clone <repo> /tmp/bench/<id>` at the contest commit (registry `repo`).

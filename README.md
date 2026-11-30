@@ -95,21 +95,24 @@ Audit output lives under `.audit/` in the target repository:
 
 ChainSec and Krait v8 were scored on the same five Code4rena contests, graded against the
 official High/Medium findings (exact = 1, partial = 0.5). ChainSec found more of the official
-bugs: **12.5 / 67 (18.66%) recall vs Krait's 11.5 / 67 (17.16%)**, with 12 exact matches against
-Krait's 10.
+bugs: **13.5 / 67 (20.15%) recall vs Krait's 11.5 / 67 (17.16%)**, with 13 exact matches against
+Krait's 10. It does not yet pass acceptance, which also requires zero false positives:
+ChainSec reported 4, Krait 0.
 
 | Target | Official H/M | Krait recall | ChainSec recall | Krait FP | ChainSec FP |
 |---|---:|---:|---:|---:|---:|
 | PoolTogether | 9 | 11.11% | 11.11% | 0 | 0 |
 | InitCapital | 15 | 3.33% | **20.00%** | 0 | 0 |
-| GoodEntry | 14 | 35.71% | 28.57% | 0 | 4 |
+| GoodEntry | 14 | 35.71% | 35.71% | 0 | 3 |
 | Arcade | 8 | 31.25% | 0.00% | 0 | 0 |
-| Frankencoin | 21 | 11.90% | **21.43%** | 0 | 2 |
-| **Total** | **67** | **17.16%** | **18.66%** | **0** | **6** |
+| Frankencoin | 21 | 11.90% | **21.43%** | 0 | 1 |
+| **Total** | **67** | **17.16%** | **20.15%** | **0** | **4** |
 
-The gain comes from InitCapital and Frankencoin. Grades come from agent review against
-the official reports and are borderline in places. See
-[benchmarks/solidity/scoring.md](benchmarks/solidity/scoring.md) for the method and the
+The gain comes from InitCapital and Frankencoin; Arcade is the regression (no finding survived
+verification). Grades come from agent review against the official reports and are borderline in
+places.
+
+See [benchmarks/solidity/scoring.md](benchmarks/solidity/scoring.md) for the method and the
 per-finding reasons. To reproduce the comparison:
 
 ```

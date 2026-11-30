@@ -2,9 +2,9 @@
   "id": "goodentry",
   "tool": "chainsec",
   "official_total": 14,
-  "exact": 4,
+  "exact": 5,
   "partial": 0,
-  "fp": 4,
+  "fp": 3,
   "matches": [
     {
       "official_id": "H-01",
@@ -18,9 +18,11 @@
     {
       "official_id": "H-02",
       "official_url": "https://github.com/code-423n4/2023-08-goodentry-findings/issues/325",
-      "grade": "MISSED",
-      "chainsec_ids": [],
-      "reason": "No matching finding in the final validated report."
+      "grade": "EXACT",
+      "chainsec_ids": [
+        "SOL-001"
+      ],
+      "reason": "SOL-001 (disabled GeVault: getTVL ignores idle token balances, so every withdrawal after the first burns shares for 0) is the disabled-vault variant of H-02's root cause (unused funds not counted in TVL). Judge-accepted duplicates #321 and #223 describe the same scenario: https://github.com/code-423n4/2023-08-goodentry-findings/issues/321"
     },
     {
       "official_id": "H-03",
@@ -115,20 +117,16 @@
   ],
   "false_positives": [
     {
-      "chainsec_id": "SOL-001",
-      "reason": "GeVault withdraw burning shares for 0 when isEnabled=false matches no official High/Medium finding."
-    },
-    {
       "chainsec_id": "SOL-002",
-      "reason": "OptionsPositionManager.close callable for any user matches no official High/Medium finding."
+      "reason": "OptionsPositionManager.close callable for any user matches no official High/Medium finding. False: The out-of-scope LendingPool.PMTransfer only lets a third party move a user's collateral when tx.origin is the user or the health factor is below the soft-liquidation threshold; in-scope tests assert this. Same claim judged invalid as #563."
     },
     {
       "chainsec_id": "SOL-005",
-      "reason": "OptionsPositionManager.closeDebt swap without price bound matches no official High/Medium finding."
+      "reason": "OptionsPositionManager.closeDebt swap without price bound matches no official High/Medium finding. The code gap is real (exact-output swap bounded only by the user's whole balance, no oracle bound), but the contest submission #313 was judged invalid, so it stays an FP under the scoring rule."
     },
     {
       "chainsec_id": "SOL-006",
-      "reason": "RangeManager.removeFromStep / withdrawOptionAssets amountMin=0 sandwich matches no official High/Medium finding."
+      "reason": "RangeManager.removeFromStep / withdrawOptionAssets amountMin=0 sandwich matches no official High/Medium finding. False on impact: Removing liquidity at a manipulated price changes the token mix but not the value the withdrawer receives; the #260 family was downgraded to QA for this reason."
     }
   ],
   "notes": {

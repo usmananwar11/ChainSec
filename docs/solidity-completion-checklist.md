@@ -24,9 +24,9 @@ The Solidity pack is implemented. Mark it **complete** only when every release i
 
 ## Status update — 2026-10-17 (later)
 
-- **Acceptance fails on false positives.** `compare` now prints aggregate recall 18.66% vs
-  baseline 17.16% (12.5 / 67), but ChainSec has **6 false positives** (GoodEntry 4,
-  Frankencoin 2) against the required zero. The item stays unchecked. Per its text, the next
+- **Acceptance fails on false positives.** `compare` now prints aggregate recall 20.15% vs
+  baseline 17.16% (13.5 / 67), but ChainSec has **4 false positives** (GoodEntry 3,
+  Frankencoin 1) against the required zero. The item stays unchecked. Per its text, the next
   step is to fix the identified verification issue and run *fresh* audits without feeding in
   the official answers; that has not been started.
 - **Codex smoke test is blocked, not failed.** `codex exec '$chainsec-audit --quick'` on a plain
